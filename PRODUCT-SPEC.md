@@ -8,3 +8,8 @@ This project follows the user's uploaded *Business Book: Product and Architectur
 - Tagline: Track · Manage · Grow
 
 The source specification covers money in/out, daily profit, cash counts, stock and shrinkage, debtors/creditors, loss alerts, daily WhatsApp summary, team roles, offline sync, append-only ledger, trial/subscription entitlements and exports. See README for the implementation boundary and launch milestones.
+
+
+## Multi-industry product direction
+
+LEDGERLY must support different small-business models, including retail, hospitality/food, personal care, wholesale, trades, professional services, freelancers, agriculture, manufacturing and transport/logistics. Stock/resource tracking is an optional Pro module for businesses that need it; it must not define the entire product experience. The prototype now starts without seeded sample transactions or products and offers a business-type selector under Settings.

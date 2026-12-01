@@ -62,3 +62,12 @@ Then restart/reload the coding assistant. The project-level `.agents/skills/ui-u
 5. Debtors/creditors and shareable daily report.
 6. Free/Pro entitlements, 14-day trial and EcoCash-compatible payment gateway.
 7. Automated tests, privacy/legal review and pilot with real businesses.
+
+
+## Business types and sample data
+
+LEDGERLY is intended for retail, food service, salons, trades, professional services, freelancers, agriculture, manufacturing, transport and other small businesses. The prototype includes a Business Profile selector under Settings. Resource/stock tracking is optional; core money-in, money-out, debtor/creditor and reporting workflows are not shop-specific.
+
+The frontend preview starts with an empty ledger and empty resource list. Earlier illustrative transactions and sample products have been removed; the interface does not seed fake business records. New entries created in this preview are stored locally in the browser only and are not yet production records.
+
+Typography uses General Sans with system sans-serif fallbacks.
