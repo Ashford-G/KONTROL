@@ -2,12 +2,15 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import AuthGate from "./AuthGate";
+import CookieConsent from "./CookieConsent";
 import "./styles.css";
+import "./styles-cookie-consent.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <AuthGate>
-      <App />
-    </AuthGate>
+    <>
+      <AuthGate><App /></AuthGate>
+      <CookieConsent />
+    </>
   </React.StrictMode>
 );

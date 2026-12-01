@@ -1,0 +1,14 @@
+/* Append this file's contents to the END of src/styles.css */
+.ledgerly-cookie{position:fixed;z-index:2000;left:18px;right:18px;bottom:16px;max-width:900px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#243744;background:#fff;border:1px solid #dfe8e8;border-radius:15px;box-shadow:0 18px 60px #071b2b25}
+.ledgerly-cookie-copy{display:flex;align-items:flex-start;gap:11px;min-width:0}
+.ledgerly-cookie-icon{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#eaf7f0;color:#0b9b64;display:grid;place-items:center}
+.ledgerly-cookie-copy strong{display:block;font-size:13px;margin:1px 0 5px}
+.ledgerly-cookie-copy p,.ledgerly-cookie-settings p{margin:0;color:#71808a;font-size:10px;line-height:1.65;max-width:540px}
+.ledgerly-cookie-copy a{color:#0b9b64;font-weight:700}
+.ledgerly-cookie-actions{display:flex;align-items:center;gap:8px}
+.ledgerly-cookie-primary,.ledgerly-cookie-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:700;white-space:nowrap}
+.ledgerly-cookie-primary{border:1px solid #0b9b64;background:#0b9b64;color:#fff}
+.ledgerly-cookie-secondary{border:1px solid #dce5e6;background:#fff;color:#435560}
+.ledgerly-cookie-settings{min-width:230px;display:grid;gap:8px}
+.ledgerly-cookie-settings .ledgerly-cookie-primary{justify-self:end}
+@media(max-width:760px){.ledgerly-cookie{left:9px;right:9px;bottom:9px;display:block;padding:14px}.ledgerly-cookie-copy{margin-bottom:12px}.ledgerly-cookie-actions{justify-content:stretch}.ledgerly-cookie-actions button{flex:1}}
