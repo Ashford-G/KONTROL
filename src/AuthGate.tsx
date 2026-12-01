@@ -1,5 +1,7 @@
-import React, { FormEvent, useEffect, useState } from "react";
-import { createClient, Session } from "@supabase/supabase-js";
+import React, { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { createClient } from "@supabase/supabase-js";
+import type { Session } from "@supabase/supabase-js";
 import {
   ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck
 } from "lucide-react";
