@@ -35,7 +35,7 @@ It is **not yet connected** to Supabase, phone OTP, secure PIN authentication, r
 
 The supplied Business Book architecture calls for:
 - Permanent Free plan: money in/out, daily profit and last 30 days
-- 14-day trial of Pro
+- 7-day trial of Pro
 - Pro at $2/month: Smart Sheet, stock, loss alerts, WhatsApp daily report, debtors, full history and Excel export
 - Pro data read-only after trial expiry; records retained and raw export always allowed
 - Owner, Manager and Staff roles (up to 2 employees included)
@@ -60,7 +60,7 @@ Then restart/reload the coding assistant. The project-level `.agents/skills/ui-u
 3. Inventory movement ledger and Smart Sheet formulas.
 4. Cash closing counts, loss alert rules and audit history.
 5. Debtors/creditors and shareable daily report.
-6. Free/Pro entitlements, 14-day trial and EcoCash-compatible payment gateway.
+6. Free/Pro entitlements, 7-day trial and EcoCash-compatible payment gateway.
 7. Automated tests, privacy/legal review and pilot with real businesses.
 
 

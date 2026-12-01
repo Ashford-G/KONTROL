@@ -7,7 +7,7 @@ This project follows the user's uploaded *Business Book: Product and Architectur
 - Pro price: US$2/month (user-updated from the document's earlier $2 proposal; this matches the document)
 - Tagline: Track · Manage · Grow
 
-The source specification covers money in/out, daily profit, cash counts, stock and shrinkage, debtors/creditors, loss alerts, daily WhatsApp summary, team roles, offline sync, append-only ledger, trial/subscription entitlements and exports. See README for the implementation boundary and launch milestones.
+The agreed Pro trial is 7 days. Supported currencies include USD, ZiG (ZWG) and ZAR (South African Rand). The main account creator is the business owner/manager: they control billing, business settings, team invitations, exports and employee permissions. Employees receive only the modules explicitly granted by the owner/manager; administrative controls remain restricted. The source specification covers money in/out, daily profit, cash counts, stock and shrinkage, debtors/creditors, loss alerts, daily WhatsApp summary, team roles, offline sync, append-only ledger, trial/subscription entitlements and exports. See README for the implementation boundary and launch milestones.
 
 
 ## Multi-industry product direction
