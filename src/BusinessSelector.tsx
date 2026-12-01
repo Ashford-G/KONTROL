@@ -43,6 +43,7 @@ export default function BusinessSelector({
       setLoading(false);
       return;
     }
+
     setLoading(true);
     setError("");
     const { data, error: loadError } = await supabase
@@ -84,31 +85,18 @@ export default function BusinessSelector({
   async function createBusiness(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase || !name.trim()) return;
+
     setSaving(true);
     setError("");
 
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError || !userData.user) {
-      setError(userError?.message || "Please sign in again.");
-      setSaving(false);
-      return;
-    }
+    const { data, error: createError } = await supabase.rpc("create_business", {
+      p_name: name.trim(),
+      p_business_type: type,
+      p_currency: newCurrency
+    }).single();
 
-    const { data, error: insertError } = await supabase
-      .from("businesses")
-      .insert({
-        owner_id: userData.user.id,
-        name: name.trim(),
-        business_type: type,
-        currency: newCurrency,
-        country_code: "ZW",
-        timezone: "Africa/Harare"
-      })
-      .select("id, name, business_type, currency")
-      .single();
-
-    if (insertError) {
-      setError(insertError.message);
+    if (createError) {
+      setError(createError.message);
       setSaving(false);
       return;
     }
