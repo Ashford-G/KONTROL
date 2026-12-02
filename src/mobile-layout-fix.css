@@ -1,0 +1,56 @@
+/* LEDGERLY mobile drawer repair: desktop layout is unchanged. */
+@media (max-width: 760px) {
+  .app-shell { position: relative; width: 100%; overflow-x: clip; }
+  .sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(84vw, 320px) !important;
+    max-width: 320px !important;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 18px 14px max(14px, env(safe-area-inset-bottom));
+    transform: translate3d(-105%, 0, 0) !important;
+    transition: transform 220ms ease !important;
+    z-index: 1000 !important;
+  }
+  .sidebar.sidebar-open { transform: translate3d(0, 0, 0) !important; }
+  .app-shell:has(.sidebar.sidebar-open)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 15, 24, .58);
+    z-index: 999;
+    pointer-events: none;
+  }
+  .main-area {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-scroll { min-height: 0; overscroll-behavior: contain; }
+  .sidebar-bottom { flex: 0 0 auto; background: var(--navy); padding-top: 10px; }
+  .profile-row {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: transparent !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-align: left;
+    overflow: hidden;
+  }
+  .profile-row div:nth-child(2) { min-width: 0; overflow: hidden; }
+  .profile-row strong, .profile-row small {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-menu { flex: 0 0 auto; }
+}

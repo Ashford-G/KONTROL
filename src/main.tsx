@@ -6,6 +6,7 @@ import CookieConsent from "./CookieConsent";
 import { TeamManagementBridge } from "./TeamManagementOverlay";
 import "./styles.css";
 import "./styles-cookie-consent.css";
+import "./mobile-layout-fix.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
