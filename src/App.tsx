@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useState} from 'react';
-import {ArrowDownLeft,ArrowUpRight,BriefcaseBusiness,ChartNoAxesCombined,ChevronRight,FileSpreadsheet,LayoutDashboard,Menu,Package,Plus,ReceiptText,Search,Settings,ShieldCheck,Trash2,Pencil,Truck,Users,Wallet,X,Check,UserRound} from 'lucide-react';
+import {ArrowDownLeft,ArrowUpRight,BriefcaseBusiness,ChartNoAxesCombined,ChevronDown,ChevronRight,FileSpreadsheet,LayoutDashboard,Menu,MessageCircle,Package,Plus,ReceiptText,Search,Settings,ShieldCheck,Trash2,Pencil,Truck,Users,Wallet,X,Check,UserRound} from 'lucide-react';
 import {Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis} from 'recharts';
 import BusinessSelector from './BusinessSelector';
 import {supabase} from './AuthGate';
