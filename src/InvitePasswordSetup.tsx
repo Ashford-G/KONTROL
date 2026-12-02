@@ -11,14 +11,15 @@ export default function InvitePasswordSetup() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!supabase || new URLSearchParams(window.location.search).get("invite") !== "1") return;
+    const client = supabase;
+    if (!client || new URLSearchParams(window.location.search).get("invite") !== "1") return;
     let alive = true;
     const revealIfSignedIn = async () => {
-      const { data } = await supabase.auth.getSession();
+      const { data } = await client.auth.getSession();
       if (alive && data.session) setVisible(true);
     };
     void revealIfSignedIn();
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
       if (alive && session) setVisible(true);
     });
     return () => {
@@ -32,10 +33,11 @@ export default function InvitePasswordSetup() {
     setError("");
     if (password.length < 8) return setError("Use at least 8 characters for your password.");
     if (password !== confirm) return setError("The passwords do not match.");
-    if (!supabase) return setError("Supabase is not connected.");
+    const client = supabase;
+    if (!client) return setError("Supabase is not connected.");
     setBusy(true);
     try {
-      const { error: updateError } = await supabase.auth.updateUser({ password });
+      const { error: updateError } = await client.auth.updateUser({ password });
       if (updateError) throw updateError;
       window.history.replaceState({}, document.title, window.location.pathname);
       setReady(true);
