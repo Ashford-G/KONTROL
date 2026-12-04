@@ -21,7 +21,7 @@ type Invite = {
 };
 
 const permissions = [
-  ["manage_transactions", "Manage transactions"],
+  ["manage_transactions", "Manage money records & Business Control"],
   ["manage_catalog", "Manage items and resources"],
   ["manage_stock", "Manage stock"],
   ["manage_balances", "Manage debtors and creditors"],
@@ -156,7 +156,7 @@ function TeamPanel({ businessId, onClose }: { businessId: string; onClose: () =>
           <div>
             <span style={{ color: "#0b9b64", fontSize: 10, fontWeight: 800 }}>BUSINESS WORKSPACE</span>
             <h2 style={{ margin: "5px 0", fontSize: 22 }}>Team & invitations</h2>
-            <p style={{ margin: 0, color: "#82909a", fontSize: 12 }}>Each person uses their own LEDGERLY login. Their access applies only to this business.</p>
+            <p style={{ margin: 0, color: "#82909a", fontSize: 12 }}>Each person uses their own KONTROL login. Their access applies only to this business.</p>
           </div>
           <button onClick={onClose} aria-label="Close"><X size={18} /></button>
         </header>
@@ -188,7 +188,7 @@ function TeamPanel({ businessId, onClose }: { businessId: string; onClose: () =>
             ))}
           </div>
           <button type="submit" disabled={saving || !email.trim()} style={{ border: 0, borderRadius: 8, background: "#0b9b64", color: "#fff", padding: "11px 15px", fontWeight: 700 }}>{saving ? "Sending…" : "Send invitation"}</button>
-          <p style={{ fontSize: 10, color: "#87949c", lineHeight: 1.5 }}>New employees receive an email invitation and set their own password before entering the workspace. Existing LEDGERLY users sign in with their existing email and password. Invitations expire after 7 days.</p>
+          <p style={{ fontSize: 10, color: "#87949c", lineHeight: 1.5 }}>New employees receive an email invitation and set their own password before entering the workspace. Existing KONTROL users sign in with their existing email and password. Invitations expire after 7 days.</p>
         </form>
 
         <h3 style={{ fontSize: 14, display: "flex", gap: 8, alignItems: "center" }}><Users size={16} /> Current members</h3>

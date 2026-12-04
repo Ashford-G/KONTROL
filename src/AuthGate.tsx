@@ -52,7 +52,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       if (event === "PASSWORD_RECOVERY") {
         setIsRecovery(true);
         setMode("update");
-        setMessage("Choose a new password for your LEDGERLY account.");
+        setMessage("Choose a new password for your KONTROL account.");
         setError("");
       } else if (event === "SIGNED_OUT") {
         setIsRecovery(false);
@@ -96,7 +96,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         if (authError) throw authError;
 
         if (data.session) {
-          setMessage("Your account is ready. Welcome to LEDGERLY.");
+          setMessage("Your account is ready. Welcome to KONTROL.");
         } else {
           setMessage("We’ve sent a confirmation link to your email. Open it to verify your address, then return here to sign in.");
         }
@@ -140,11 +140,11 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       <div className="auth-config">
         <div className="auth-config-card">
           <BrandMark />
-          <h1>Connect LEDGERLY to its database</h1>
+          <h1>Connect KONTROL to its database</h1>
           <p>Add the two public Supabase environment variables to your Vercel project, then redeploy.</p>
           <code>VITE_SUPABASE_URL</code>
           <code>VITE_SUPABASE_ANON_KEY</code>
-          <small>Use the project URL and publishable/anon key from LEDGERLY’s Supabase API settings. Never use a service-role key in the browser.</small>
+          <small>Use the project URL and publishable/anon key from KONTROL’s Supabase API settings. Never use a service-role key in the browser.</small>
         </div>
       </div>
     );
@@ -207,7 +207,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
         <div className="auth-visual-bottom">
           <span>Built for the way business really works.</span>
-          <span>LEDGERLY © 2026</span>
+          <span>KONTROL © 2026</span>
         </div>
       </section>
 
@@ -317,7 +317,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
           <div className="auth-switch">
             {mode === "signin" ? (
-              <>New to LEDGERLY? <button onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>Create an account</button></>
+              <>New to KONTROL? <button onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>Create an account</button></>
             ) : mode === "signup" ? (
               <>Already have an account? <button onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>Sign in</button></>
             ) : (
@@ -335,8 +335,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 function BrandMark() {
   return (
     <div className="auth-brand">
-      <span className="auth-brand-symbol">L</span>
-      <span>LEDGER<span>LY</span></span>
+      <img src="/brand/kontrol-mark.svg" alt="" />
+      <span>KONTROL</span>
     </div>
   );
 }

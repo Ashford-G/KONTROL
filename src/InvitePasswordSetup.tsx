@@ -53,19 +53,19 @@ export default function InvitePasswordSetup() {
   if (!visible) return null;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Set your LEDGERLY password" style={{ position: "fixed", inset: 0, zIndex: 2000, display: "grid", placeItems: "center", padding: 18, background: "#07151dcc" }}>
+    <div role="dialog" aria-modal="true" aria-label="Set your KONTROL password" style={{ position: "fixed", inset: 0, zIndex: 2000, display: "grid", placeItems: "center", padding: 18, background: "#07151dcc" }}>
       <section style={{ width: "min(420px,100%)", background: "#fff", color: "#203542", borderRadius: 18, padding: 24, boxShadow: "0 24px 80px #00111f66" }}>
         <div style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 12, background: "#eaf8f1", color: "#0b9b64" }}><ShieldCheck size={22} /></div>
         {ready ? (
           <>
             <h2 style={{ margin: "16px 0 7px", fontSize: 22 }}>Your password is ready</h2>
-            <p style={{ color: "#71818a", fontSize: 13, lineHeight: 1.6 }}>Your personal LEDGERLY login has been set up. You can now continue to the business workspace you were invited to.</p>
+            <p style={{ color: "#71818a", fontSize: 13, lineHeight: 1.6 }}>Your personal KONTROL login has been set up. You can now continue to the business workspace you were invited to.</p>
             <button onClick={() => setVisible(false)} style={{ width: "100%", marginTop: 10, padding: 13, border: 0, borderRadius: 10, background: "#0b9b64", color: "#fff", fontWeight: 700 }}>Continue to workspace</button>
           </>
         ) : (
           <>
             <h2 style={{ margin: "16px 0 7px", fontSize: 22 }}>Create your employee password</h2>
-            <p style={{ color: "#71818a", fontSize: 13, lineHeight: 1.6 }}>This is your own LEDGERLY account. Choose a password you will use whenever you log in. You do not need the business owner's password.</p>
+            <p style={{ color: "#71818a", fontSize: 13, lineHeight: 1.6 }}>This is your own KONTROL account. Choose a password you will use whenever you log in. You do not need the business owner's password.</p>
             <form onSubmit={submit}>
               <label style={{ display: "block", marginTop: 13, fontSize: 12, fontWeight: 600 }}>New password
                 <span style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6, padding: "0 11px", border: "1px solid #dfe7e9", borderRadius: 9 }}><LockKeyhole size={16} /><input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" style={{ width: "100%", padding: 12, border: 0, outline: 0 }} /></span>

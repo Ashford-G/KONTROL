@@ -34,7 +34,7 @@ export default function CookieConsent() {
         <div>
           <strong>{settings ? "Your privacy preferences" : "Your privacy matters"}</strong>
           <p>
-            LEDGERLY uses essential browser storage for core preferences and to remember this choice.
+            KONTROL uses essential browser storage for core preferences and to remember this choice.
             Optional analytics and advertising cookies are not currently active.
             Read our <a href="/privacy.html">Privacy Policy</a> and{" "}
             <a href="/terms.html">Terms &amp; Conditions</a>.
