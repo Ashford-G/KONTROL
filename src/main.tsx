@@ -4,6 +4,7 @@ import App from "./App";
 import AuthGate from "./AuthGate";
 import CookieConsent from "./CookieConsent";
 import { TeamManagementBridge } from "./TeamManagementOverlay";
+import SubscriptionManagementBridge from "./SubscriptionManagementBridge";
 import InvitePasswordSetup from "./InvitePasswordSetup";
 import "./styles.css";
 import "./styles-cookie-consent.css";
@@ -16,6 +17,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <>
           <App />
           <TeamManagementBridge />
+          <SubscriptionManagementBridge />
           <InvitePasswordSetup />
         </>
       </AuthGate>
