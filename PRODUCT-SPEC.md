@@ -1,15 +1,31 @@
-# LEDGERLY Product Scope
+# KONTROL product direction
 
-This project follows the user's uploaded *Business Book: Product and Architecture* (8 pages, draft v1), with the agreed brand/name and pricing updates:
+**Brand:** KONTROL  
+**Tagline:** Run your business. Own your control.
 
-- App name: LEDGERLY (user-selected)
-- Logo: supplied LEDGERLY logo screenshot, included under `public/brand/`
-- Pro price: US$2/month (user-updated from the document's earlier $2 proposal; this matches the document)
-- Tagline: Track · Manage · Grow
+KONTROL is a business operating workspace, not a spreadsheet-only or shop-only product. Its shared workflows are designed to be useful across retail, services, agriculture, transport, vehicle sales, equipment-based businesses and larger organisations.
 
-The agreed Pro trial is 7 days. Supported currencies include USD, ZiG (ZWG) and ZAR (South African Rand). The main account creator is the business owner/manager: they control billing, business settings, team invitations, exports and employee permissions. Employees receive only the modules explicitly granted by the owner/manager; administrative controls remain restricted. The source specification covers money in/out, daily profit, cash counts, stock and shrinkage, debtors/creditors, loss alerts, daily WhatsApp summary, team roles, offline sync, append-only ledger, trial/subscription entitlements and exports. See README for the implementation boundary and launch milestones.
+## Core modules
 
+- **Overview:** financial position and recent activity.
+- **Money in & out:** income and expense records.
+- **Business Control:** tasks, reminders, follow-ups, commitments and manually recorded activities.
+- **Resources:** a flexible register of products, vehicles, equipment, property, livestock, crops, supplies, services and other business resources.
+- **Debtors & creditors:** outstanding amounts and counterparties.
+- **Loss alerts:** stock-level warnings for tracked items.
+- **Reports / Daily report:** financial summaries.
+- **Team / Settings:** account and workspace administration.
 
-## Multi-industry product direction
+## Business Control
 
-LEDGERLY must support different small-business models, including retail, hospitality/food, personal care, wholesale, trades, professional services, freelancers, agriculture, manufacturing and transport/logistics. Stock/resource tracking is an optional Pro module for businesses that need it; it must not define the entire product experience. The prototype now starts without seeded sample transactions or products and offers a business-type selector under Settings.
+Each record belongs to one business and has a type, title, optional description, optional contact, status, priority, due date and optional reminder timestamp. Supported types are task, reminder, follow-up, commitment and activity.
+
+Reminder timestamps are stored but no automatic notification delivery is configured in this release. Activity records are manually entered; automatic audit-event capture is a separate future improvement.
+
+## Resources
+
+Resource type controls which fields are relevant. Products and supplies can use stock quantities. Vehicles, equipment, property, livestock, crops and other resources can use their own identifying details, status, location and values without being forced into stock-unit fields.
+
+## Data and access
+
+All new operational records are scoped to `business_id`. Business Control reads are available to active business members; writes use the existing `manage_transactions` permission. Resource writes use `manage_catalog`, and stock movement writes continue to require `manage_stock`.
