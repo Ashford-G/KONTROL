@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+<defs><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0782ef"/><stop offset="1" stop-color="#05c6b9"/></linearGradient><linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c987"/><stop offset="1" stop-color="#42e94e"/></linearGradient></defs>
+<rect width="900" height="190" rx="30" fill="#061a35"/>
+<path d="M34 25h46v55l59-55h63l-69 68 74 72h-66l-61-59v59H34z" fill="url(#blue)"/>
+<path d="M128 26h72l-70 68-27 25-24-25z" fill="url(#green)"/><path d="M101 105l30-28 81 88h-66z" fill="url(#green)"/>
+<path d="M17 157c48-52 105-88 194-116l-9-19 42 9-19 37-6-18c-68 25-129 60-202 107z" fill="#fff"/>
+<path d="M288 33v124" stroke="#e8f0f7" stroke-opacity=".55" stroke-width="2"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="800" letter-spacing="2">
+<text x="325" y="105" fill="#fff">K</text><text x="382" y="105" fill="url(#green)">O</text><text x="450" y="105" fill="#fff">NTROL</text>
+</g>
+<text x="327" y="148" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="4" fill="#c7d4e1">RUN YOUR BUSINESS. OWN YOUR CONTROL.</text>
+</svg>
