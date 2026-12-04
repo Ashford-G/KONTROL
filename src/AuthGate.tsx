@@ -132,7 +132,19 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }
 
   if (loading) {
-    return <div className="auth-loading"><span className="auth-spinner" />Preparing your workspace…</div>;
+    return (
+      <div className="auth-loading">
+        <div className="auth-loader-3d" aria-hidden="true">
+          <span className="auth-cube-face front" />
+          <span className="auth-cube-face back" />
+          <span className="auth-cube-face right" />
+          <span className="auth-cube-face left" />
+          <span className="auth-cube-face top" />
+          <span className="auth-cube-face bottom" />
+        </div>
+        <span>Preparing your workspace…</span>
+      </div>
+    );
   }
 
   if (!supabase) {
@@ -176,6 +188,25 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   return (
     <main className="auth-page">
       <section className="auth-visual">
+        {/* 3D Animated Ambient Scene */}
+        <div className="auth-3d-scene" aria-hidden="true">
+          <div className="auth-3d-grid" />
+          <div className="auth-orb auth-orb-1" />
+          <div className="auth-orb auth-orb-2" />
+          <div className="auth-orbit-ring ring-1" />
+          <div className="auth-orbit-ring ring-2" />
+          <div className="auth-prism-stage">
+            <div className="auth-prism">
+              <span className="prism-face pf-front" />
+              <span className="prism-face pf-back" />
+              <span className="prism-face pf-right" />
+              <span className="prism-face pf-left" />
+              <span className="prism-face pf-top" />
+              <span className="prism-face pf-bottom" />
+            </div>
+          </div>
+        </div>
+
         <div className="auth-visual-top">
           <BrandMark />
           <span className="auth-secure"><ShieldCheck size={15} /> PRIVATE BUSINESS WORKSPACE</span>
@@ -186,21 +217,31 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           <h1>Know your numbers.<br /><em>Own your next move.</em></h1>
           <p>One clear place to track money, manage daily operations and make confident business decisions.</p>
 
-          <div className="auth-preview">
-            <div className="preview-head">
-              <span>YOUR BUSINESS AT A GLANCE</span>
-              <i>YOUR WORKSPACE</i>
-            </div>
-            <div className="preview-metrics">
-              <div><small>MONEY IN</small><b>Clear records</b><span>Every payment accounted for</span></div>
-              <div><small>MONEY OUT</small><b>Under control</b><span>Know where costs go</span></div>
-            </div>
-            <div className="preview-line">
-              {Array.from({ length: 10 }, (_, i) => <span key={i} />)}
-            </div>
-            <div className="preview-foot">
-              <span><i className="preview-dot" /> Your records stay yours</span>
-              <span>TRACK · MANAGE · GROW</span>
+          <div className="auth-preview-perspective">
+            <div className="auth-preview">
+              <div className="preview-head">
+                <span>YOUR BUSINESS AT A GLANCE</span>
+                <i>YOUR WORKSPACE</i>
+              </div>
+              <div className="preview-metrics">
+                <div className="preview-metric-tile">
+                  <small>MONEY IN</small>
+                  <b>Clear records</b>
+                  <span>Every payment accounted for</span>
+                </div>
+                <div className="preview-metric-tile">
+                  <small>MONEY OUT</small>
+                  <b>Under control</b>
+                  <span>Know where costs go</span>
+                </div>
+              </div>
+              <div className="preview-line">
+                {Array.from({ length: 10 }, (_, i) => <span key={i} />)}
+              </div>
+              <div className="preview-foot">
+                <span><i className="preview-dot" /> Your records stay yours</span>
+                <span>TRACK · MANAGE · GROW</span>
+              </div>
             </div>
           </div>
         </div>
@@ -212,6 +253,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       </section>
 
       <section className="auth-form-side">
+        <div className="auth-form-bg-glow" aria-hidden="true" />
         <div className="auth-form-wrap">
           <div className="auth-mobile-brand"><BrandMark /></div>
 
