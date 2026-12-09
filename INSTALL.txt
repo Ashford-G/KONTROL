@@ -1,0 +1,17 @@
+KONTROL — Add Entry choice update
+
+Replace this file in your repository:
+  src/App.tsx
+
+What changed:
+- On the Money in & out page, Add entry now opens a choice screen.
+- The user can choose Record money in or Record money out.
+- Each choice opens the existing corresponding form.
+- Existing transaction saving, editing, deletion, currency handling and database structure are unchanged.
+- Dashboard quick actions still open their respective forms directly.
+
+Upload/replace src/App.tsx on the main branch. Vercel should deploy automatically after the commit.
+
+Validation note:
+- Source-level change was inspected.
+- A full TypeScript/Vite production build could not be completed in this environment because npm install timed out. Please check the Vercel deployment build after uploading.
