@@ -10,6 +10,7 @@ import { init3DInteractions } from "./ui3d";
 import "./styles.css";
 import "./styles-cookie-consent.css";
 import "./mobile-layout-fix.css";
+import "./modern-refresh.css";
 
 init3DInteractions();
 
