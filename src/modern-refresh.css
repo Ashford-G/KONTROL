@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Libre+Franklin:wght@300;400;500;600;700&display=swap");
 /* KONTROL modern refresh — visual layer only.
    Loaded last so it restyles every screen without touching logic, backend or database. */
 :root{
@@ -179,3 +180,14 @@ body{background:#f3f6f8}
 .profile-row{width:100%;background:transparent;border:0;border-top:1px solid #ffffff18;color:#fff;text-align:left;border-radius:0}
 .profile-row strong{font-size:12.5px}
 .profile-row small{font-size:11px}
+
+/* ---------- Typography: Inter for headings, Libre Franklin for all other text ---------- */
+:root{
+  --k-font-head:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --k-font-body:"Libre Franklin",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body,body *{font-family:var(--k-font-body) !important}
+h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *{font-family:var(--k-font-head) !important;letter-spacing:-.04em}
+h1{font-weight:700;line-height:1.08}
+h2,h3,h4{font-weight:700}
+.stat-card>strong,.donut-center strong,.report-numbers b{font-family:var(--k-font-head) !important}

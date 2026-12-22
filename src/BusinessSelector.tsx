@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ChevronDown, Plus, X, BriefcaseBusiness, Check } from "lucide-react";
 import { supabase } from "./AuthGate";
+import { businessTypes, OTHER_BUSINESS_TYPE, MAX_BUSINESS_TYPE_LENGTH, resolveBusinessType } from "./businessType";
 
 type Business = { id: string; name: string; business_type: string; currency: string };
 type Props = { businessName: string; businessType: string; currency: string; onSelect: (business: Business) => void };
-const businessTypes = ["Retail & shop","Restaurant / food service","Salon / barber","Wholesale / distribution","Trades & repair","Professional services","Freelancer / consultant","Agriculture / farming","Manufacturing","Transport / logistics","Other business"];
+const fieldStyle = {display:"block",boxSizing:"border-box",width:"100%",padding:12,marginTop:6,border:"1px solid #d9e2e2",borderRadius:11,background:"#fff",color:"#172a2b",fontSize:14} as const;
 
 export default function BusinessSelector({ businessName, businessType, currency, onSelect }: Props) {
   const [businesses,setBusinesses] = useState<Business[]>([]);
@@ -15,6 +16,9 @@ export default function BusinessSelector({ businessName, businessType, currency,
   const [saving,setSaving] = useState(false);
   const [name,setName] = useState("");
   const [type,setType] = useState("Retail & shop");
+  const [customType,setCustomType] = useState("");
+  const isOther = type === OTHER_BUSINESS_TYPE;
+  const resolvedType = resolveBusinessType(type, customType);
   const [newCurrency,setNewCurrency] = useState(currency || "USD");
   const [error,setError] = useState("");
 
@@ -62,12 +66,13 @@ export default function BusinessSelector({ businessName, businessType, currency,
 
   async function createBusiness(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!supabase || !name.trim()) return;
+    if (resolvedType.error) { setError(resolvedType.error); return; }
     setSaving(true); setError("");
     try {
-      const {data,error:createError} = await supabase.rpc("create_business",{p_name:name.trim(),p_business_type:type,p_currency:newCurrency}).single();
+      const {data,error:createError} = await supabase.rpc("create_business",{p_name:name.trim(),p_business_type:resolvedType.value,p_currency:newCurrency}).single();
       if (createError) throw createError;
       const created = data as Business;
-      setBusinesses(current=>[...current,created]); await choose(created); setName(""); setCreating(false);
+      setBusinesses(current=>[...current,created]); await choose(created); setName(""); setCustomType(""); setType("Retail & shop"); setCreating(false);
     } catch(e) { setError(e instanceof Error ? e.message : "Could not create business."); }
     finally { setSaving(false); }
   }
@@ -86,11 +91,12 @@ export default function BusinessSelector({ businessName, businessType, currency,
     {creating&&<div style={{position:"fixed",inset:0,zIndex:1000,display:"grid",placeItems:"center",padding:18,background:"rgba(4,14,16,.72)"}}>
       <form onSubmit={createBusiness} style={{width:"min(440px,100%)",padding:24,borderRadius:18,background:"#fff",color:"#172a2b"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}><div><span style={{fontSize:10,color:"#169b6a",fontWeight:700}}>NEW WORKSPACE</span><h2 style={{margin:"5px 0 0",fontSize:22}}>Create a business</h2></div>{businesses.length>0&&<button type="button" onClick={()=>setCreating(false)} aria-label="Close"><X size={20}/></button>}</div>
-        <label style={{display:"block",fontSize:12,marginBottom:12}}>Business name<input autoFocus required value={name} onChange={e=>setName(e.target.value)} style={{display:"block",boxSizing:"border-box",width:"100%",padding:12,marginTop:6,border:"1px solid #d9e2e2",borderRadius:9}}/></label>
-        <label style={{display:"block",fontSize:12,marginBottom:12}}>Business type<select value={type} onChange={e=>setType(e.target.value)} style={{display:"block",width:"100%",padding:12,marginTop:6}}>{businessTypes.map(v=><option key={v}>{v}</option>)}</select></label>
-        <label style={{display:"block",fontSize:12,marginBottom:16}}>Main currency<select value={newCurrency} onChange={e=>setNewCurrency(e.target.value)} style={{display:"block",width:"100%",padding:12,marginTop:6}}><option value="USD">USD · US Dollar</option><option value="ZWG">ZiG · Zimbabwe Gold</option><option value="ZAR">ZAR · South African Rand</option></select></label>
+        <label style={{display:"block",fontSize:12,marginBottom:12}}>Business name<input autoFocus required value={name} onChange={e=>setName(e.target.value)} style={fieldStyle}/></label>
+        <label style={{display:"block",fontSize:12,marginBottom:12}}>Business type<select value={type} onChange={e=>{setType(e.target.value);setError("");}} style={fieldStyle}>{businessTypes.map(v=><option key={v}>{v}</option>)}</select></label>
+        {isOther&&<label style={{display:"block",fontSize:12,marginBottom:12}}>Type your business type<input autoFocus required maxLength={MAX_BUSINESS_TYPE_LENGTH} placeholder="e.g. Car wash, Bakery, Tailoring" value={customType} onChange={e=>{setCustomType(e.target.value);setError("");}} style={fieldStyle}/><small style={{display:"block",marginTop:5,color:"#7b8a94",fontSize:11}}>Not on the list? Write it in your own words.</small></label>}
+        <label style={{display:"block",fontSize:12,marginBottom:16}}>Main currency<select value={newCurrency} onChange={e=>setNewCurrency(e.target.value)} style={fieldStyle}><option value="USD">USD · US Dollar</option><option value="ZWG">ZiG · Zimbabwe Gold</option><option value="ZAR">ZAR · South African Rand</option></select></label>
         {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
-        <button type="submit" disabled={saving||!name.trim()} style={{width:"100%",padding:13,border:0,borderRadius:10,background:"#109b69",color:"#fff",fontWeight:700}}>{saving?"Creating…":"Create business"}</button>
+        <button type="submit" disabled={saving||!name.trim()||(isOther&&!customType.trim())} style={{width:"100%",padding:13,border:0,borderRadius:10,background:"#109b69",color:"#fff",fontWeight:700}}>{saving?"Creating…":"Create business"}</button>
       </form>
     </div>}
   </div>;
