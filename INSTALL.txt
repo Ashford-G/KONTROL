@@ -1,18 +1,21 @@
-KONTROL UPDATE — MODERN LOOK + DONUT CHARTS
+KONTROL UPDATE — TYPE YOUR OWN BUSINESS TYPE + NEW FONTS
 
 Files in this update (copy into your project, same folders):
-- src/App.tsx              (replace)  star removed, donut charts, coloured stat cards
-- src/main.tsx             (replace)  one new line that loads modern-refresh.css
-- src/ModernCharts.tsx     (new)      donut chart + 7-day bars
-- src/modern-refresh.css   (new)      modern look for every screen
+- src/BusinessSelector.tsx   (replace)  "Create a business" form: new "Other (type your own)" choice with a text box
+- src/businessType.ts        (new)      the list of business types and the check on typed text
+- src/modern-refresh.css     (replace)  new fonts: Inter for headings, Libre Franklin for all other text
 
 INSTALL
-1. In GitHub, upload the four files above into the src folder.
+1. In GitHub, upload the three files above into the src folder.
 2. Commit and let Vercel deploy.
 
+This update goes on top of the earlier "modern update" (it needs the line
+import "./modern-refresh.css"; that is already in src/main.tsx).
+
 NOT CHANGED
-- No database, SQL, Supabase or backend files. No data requests were changed.
+- No database, SQL, Supabase or backend files. The form sends the business type
+  to the same create_business call as before; a typed type is sent as plain text.
 - package.json is unchanged (no new packages needed).
 
-TO UNDO THE NEW LOOK ONLY
-Remove the line  import "./modern-refresh.css";  from src/main.tsx.
+TO ADD OR REMOVE BUSINESS TYPES
+Edit the list at the top of src/businessType.ts. Keep "Other (type your own)" last.
